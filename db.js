@@ -3,7 +3,7 @@ const { MongoClient } = require('mongodb')
 const uri = process.env.MONGO_URI
 
 if (!uri) {
-  throw new Error('❌ MONGO_URI not defined in environment variables')
+  throw new Error(' MONGO_URI not defined in environment variables')
 }
 
 let client
@@ -17,10 +17,13 @@ async function connectDB() {
   }
 
   await client.connect()
-  db = client.db() // uses DB name from connection string
 
-  console.log('✅ MongoDB connected')
+  // Always use careDB
+  db = client.db('careDB')
+
+  console.log(' MongoDB connected to DB:', db.databaseName)
   return db
 }
 
 module.exports = connectDB
+
